@@ -13,12 +13,12 @@ import {
   ListToolsRequestSchema,
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js";
-import { BRIDGE_CONFIG, generateRequestId } from "@figma-pilot/shared";
+import { BRIDGE_CONFIG, generateRequestId } from "./shared.js";
 import type {
   BridgeRequest,
   BridgeResponse,
   OperationType,
-} from "@figma-pilot/shared";
+} from "./shared.js";
 import { createServer, IncomingMessage, ServerResponse } from "http";
 
 // ============================================================================
@@ -700,17 +700,17 @@ async function executeCode(
   // Create a mock console that captures logs
   const mockConsole = {
     log: (...args: unknown[]) => {
-      logs.push(args.map(a => 
+      logs.push(args.map(a =>
         typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)
       ).join(' '));
     },
     error: (...args: unknown[]) => {
-      logs.push('[ERROR] ' + args.map(a => 
+      logs.push('[ERROR] ' + args.map(a =>
         typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)
       ).join(' '));
     },
     warn: (...args: unknown[]) => {
-      logs.push('[WARN] ' + args.map(a => 
+      logs.push('[WARN] ' + args.map(a =>
         typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)
       ).join(' '));
     },
